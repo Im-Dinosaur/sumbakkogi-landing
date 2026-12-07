@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>숨바꼬기 | 바닷속 미로를 빠져나가요</title>
+<meta name="description" content="작은 물고기가 포식자를 피해 바닷속 미로의 출구를 찾는 2D 잠입 퍼즐이에요.">
+<meta name="theme-color" content="#08121b">
+<link rel="icon" href="images/character.webp" type="image/webp">
+<link rel="preload" as="image" href="images/cover.webp">
+<style>@font-face{font-family:"Sumbakkogi Heading";src:url("fonts/sumbakkogi-heading.woff") format("woff");font-weight:700;font-style:normal;font-display:swap}
+:root{color-scheme:dark;--night:#08121b;--surface:#0b1d2b;--panel:#102b3d;--strip:#061018;--blue:#10314a;--cyan:#79e6e0;--point:#ffca61;--white:#effbff;--quiet:#bbd2dd;--line:#355565;--gutter:clamp(20px,5.2vw,84px);--body:"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;--heading:"Sumbakkogi Heading",var(--body)}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--night);color:var(--white);font:1rem/1.65 var(--body);word-break:keep-all;overflow-wrap:break-word}
+h1,h2,h3,p,figure,dl,dd,ol{margin:0}h1,h2,h3{font-family:var(--heading);font-weight:700;line-height:1.17}a{color:inherit;text-underline-offset:.22em}img{display:block;width:100%;height:auto}a,button,summary{-webkit-tap-highlight-color:transparent}button,summary{cursor:pointer}button{font:inherit}[hidden]{display:none!important}
+:focus-visible{outline:2px solid var(--cyan);outline-offset:4px}.skip{position:fixed;z-index:20;left:1rem;top:1rem;background:#0c293a;padding:.6rem;transform:translateY(-170%)}.skip:focus{transform:translateY(0)}
+.utility{background:#03090e;display:flex;align-items:center;justify-content:space-between;min-height:40px;padding:0 var(--gutter);border-bottom:1px solid #132831;color:#d3e9ee;font-size:.79rem;font-weight:700}
+.utility a,.nav a{text-decoration:none}.utility a:hover,.nav a:hover{text-decoration:underline}
+.nav{position:sticky;top:0;z-index:8;display:flex;align-items:stretch;background:#091821;min-height:64px;padding-left:var(--gutter);border-bottom:1px solid #43606a;gap:clamp(15px,3vw,52px)}
+.nav .brand{color:var(--cyan);font-family:var(--heading);font-weight:700;font-size:1.28rem;display:flex;align-items:center;white-space:nowrap}
+.nav-links{display:flex;align-items:stretch;gap:clamp(12px,2vw,31px)}.nav-links a,.nav-cta{display:flex;align-items:center;font-size:.89rem;font-weight:800}
+.nav-links a{color:#d0e2e8;white-space:nowrap}.nav .nav-cta{justify-content:center;margin-left:auto;padding:0 clamp(15px,3.1vw,44px);background:var(--point);color:#172635;white-space:nowrap}.nav .nav-cta:hover{background:#ffdb92}.mobile-menu{display:none}
+.hero{position:relative;isolation:isolate;display:grid;place-items:center;text-align:center;min-height:clamp(510px,41vw,660px);overflow:hidden}
+.hero>img,.hero::before,.hero::after{position:absolute;inset:0;height:100%;z-index:-1}.hero>img{object-fit:cover;object-position:50% center;filter:saturate(.84) contrast(1.02)}.hero::before{content:"";background:linear-gradient(180deg,#08121b49 0%,#07141e72 57%,#08121b 100%)}.hero::after{content:"";background:radial-gradient(ellipse at center,#06192747 0%,transparent 72%)}
+.hero-copy{width:min(92%,810px);padding:3.6rem 0 4.7rem}.kicker{font-size:.86rem;color:var(--cyan);font-weight:850;letter-spacing:.11em}.hero h1{font-size:clamp(4.4rem,11vw,10rem);letter-spacing:-.068em;text-shadow:0 .07em 0 #10343d,0 8px 34px #041019;color:#8eede5;margin-top:.04em}.motto{font-size:clamp(1.24rem,2.35vw,2.11rem);font-weight:810;letter-spacing:-.045em;margin-top:.45rem}.wave{display:none}.synopsis{font-size:1rem;color:#e1f2f8;margin:.72rem auto 0;max-width:590px;text-shadow:0 2px 9px #081018}
+.pill{display:inline-flex;align-items:center;justify-content:center;min-height:49px;border-radius:0;border:1px solid #9debe7;border-bottom:3px solid #9debe7;padding:.55rem 1.4rem;font-size:.9rem;text-decoration:none;font-weight:850}.hero-cta{color:var(--white);background:#091b2caa;margin-top:1.55rem}.hero-cta:hover{background:var(--cyan);color:#09242e}
+.band{padding:clamp(48px,6.2vw,92px) var(--gutter);scroll-margin-top:72px}.section-heading{text-align:center;margin-bottom:clamp(23px,3.4vw,47px)}.section-heading .kicker{margin-bottom:.6rem}h2{font-size:clamp(2rem,4.2vw,3.35rem);letter-spacing:-.06em}.section-heading h2 span{font-size:.72em;color:#cae0e5}.gesture{display:block;width:42px;height:3px;margin:.8rem auto 0;background:var(--cyan)}h3{font-size:clamp(1.15rem,1.8vw,1.42rem)}
+.intro-grid{max-width:1600px;margin:auto;padding:0 var(--gutter) clamp(50px,6.2vw,80px);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(23px,4.8vw,62px)}.intro-grid .band{padding:0;background:none}.intro-grid h2{font-size:clamp(1.8rem,3.25vw,3.15rem)}.intro-grid .section-heading{min-height:4.3rem;margin-bottom:2rem}
+.play-grid{display:flex;flex-direction:column-reverse;border:1px solid var(--line);background:var(--surface)}.play-copy{padding:1.25rem clamp(15px,2.1vw,30px)}.play-copy h3{margin-bottom:.55rem}.play-copy p,.controls{color:var(--quiet)}.controls{margin:.9rem 0}.controls div{border-top:1px solid var(--line);padding:.46rem 0}.controls dt{font-weight:820;color:var(--white)}.contact{font-size:.86rem}.contact a{overflow-wrap:anywhere}.play figure img{height:245px;object-fit:contain;background:#081c26}
+figcaption{color:var(--quiet);font-size:.86rem;line-height:1.5}.play figcaption,.gallery figcaption{padding:.72rem .92rem;border-top:1px solid var(--line);background:var(--panel)}.gallery-grid{display:grid;gap:14px}.gallery figure{border:1px solid var(--line);background:var(--surface)}.gallery figure img{height:190px;object-fit:cover}.gallery figure+figure{display:grid;grid-template-columns:1fr 1fr;align-items:stretch}.gallery figure+figure img{height:146px;object-position:center 47%;object-fit:cover}.gallery figure+figure figcaption{border-top:0;border-left:1px solid var(--line);display:grid;align-items:center}
+.core{background:linear-gradient(155deg,#123044,#0b1a29 70%);border-block:1px solid var(--line)}.core-image,.features,.flow-grid,table,.questions{max-width:1230px;margin-inline:auto}.core-image img{border:1px solid var(--line)}.core-image figcaption{text-align:center;margin-top:.7rem}
+.features,.flow-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:2rem}.features article,.flow-grid li{min-width:0;border:1px solid var(--line);padding:1.35rem;background:#0c2230}.features article{border-top:3px solid #53b1b5}.features svg{display:block;width:38px;height:38px;stroke:var(--cyan);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;fill:none;margin-bottom:.45rem}.features article p,.flow-grid li p{color:var(--quiet);margin-top:.42rem}.feature-controls{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:1rem}.feature-controls button{width:44px;height:44px;background:#132e3b;color:#dbffff;border:1px solid var(--line);font-size:1.48rem}.feature-controls output{color:var(--cyan);font:800 .84rem/1 var(--body)}
+.tide{background:#0b1925}.flow-grid{list-style:none;margin-top:0;padding:0}.flow-grid li{border-left:3px solid #61b7ba}
+.course{background:#09131e;border-block:1px solid var(--line);text-align:center;padding-block:2.5rem}.course h2{font-size:1.06rem;color:var(--cyan);letter-spacing:-.01em}.course .sequence{font-size:1.17rem;margin:.45rem 0 .7rem}.course p:last-child{max-width:690px;margin:auto;color:var(--quiet)}
+.roadmap{background:#0d2030}table{border-collapse:collapse;width:100%;table-layout:fixed;text-align:left}table th,table td{vertical-align:top;padding:.76rem;border-bottom:1px solid var(--line)}thead{background:#123244;color:var(--cyan)}table th:first-child{width:18%}table td{color:var(--quiet)}
+blockquote{text-align:center;margin:2rem auto 0;padding:1.25rem;background:#0b1825;border-block:1px solid var(--line)}blockquote footer{color:var(--cyan);font-size:.86rem;margin-top:.4rem}.questions{max-width:780px;border-top:1px solid var(--line)}.questions details{border-bottom:1px solid var(--line)}.questions summary{display:block;position:relative;padding:.85rem 2rem .85rem .2rem;font-weight:780;color:var(--white)}.questions summary::-webkit-details-marker{display:none}.questions summary::after{content:"+";position:absolute;right:.3rem;top:.68rem;color:var(--cyan);font-size:1.28rem}.questions details[open] summary::after{content:"−"}.questions p{color:var(--quiet);padding:0 .9rem 1rem .2rem}
+.notes{padding-block:1.25rem;text-align:center;border-block:1px solid var(--line);font-size:.91rem;font-weight:700;color:var(--cyan)}.final{text-align:center;background:linear-gradient(#082131,#07131e)}.final p{color:var(--quiet);margin-top:.64rem}
+@media(max-width:880px){.nav{gap:1.25rem;align-items:stretch;min-height:55px}.nav-links{display:none}.mobile-menu{display:block;align-self:center;position:relative}.mobile-menu summary{padding:.55rem .25rem;color:var(--quiet);font-weight:750}.mobile-menu summary::marker{color:var(--cyan)}.mobile-menu div{display:grid;position:absolute;top:100%;left:0;width:max-content;max-width:72vw;z-index:5;background:#0b1c29;border:1px solid var(--line);padding:.3rem}.mobile-menu a{padding:.6rem .75rem}.mobile-menu[open] summary{color:var(--cyan)}.intro-grid{gap:24px}}
+@media(max-width:650px){.utility{min-height:31px;font-size:.73rem}.nav{gap:.62rem}.nav .brand{font-size:1.1rem}.nav .nav-cta{padding-inline:.7rem;font-size:.78rem}.mobile-menu summary{font-size:.83rem}.hero{min-height:482px}.hero>img{object-position:42% center}.hero-copy{padding:3.3rem 0 4.3rem}.hero h1{font-size:clamp(3.8rem,13.5vw,6rem)}.hero .kicker{font-size:.78rem;letter-spacing:.035em}.hero .synopsis{max-width:320px}.intro-grid{grid-template-columns:1fr;gap:2.1rem}.intro-grid .section-heading{min-height:auto;margin-bottom:1.2rem}.gallery figure img{height:155px}.gallery figure+figure img{height:122px}.features{position:relative;display:flex;gap:0;margin-top:1.3rem;overflow:auto;scroll-snap-type:x mandatory;scrollbar-width:none}.features::-webkit-scrollbar{display:none}.features article{scroll-snap-align:start;flex:0 0 100%}.flow-grid{grid-template-columns:1fr;gap:8px}table th,table td{padding:.55rem .32rem;font-size:.88rem;overflow-wrap:anywhere}}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}.nav-cta,.hero-cta{transition:background .18s,color .18s}}
+
+.legal-links{display:flex;flex-wrap:wrap;justify-content:center;gap:.5rem 1.3rem;margin-top:1.55rem;color:var(--quiet);font-size:.88rem}
+.hero>img{z-index:-3}.hero::before{z-index:-2;background:linear-gradient(180deg,#08121b37 0%,#07141e46 56%,#08121bc2 87%,#08121b 100%)}
+.intro-grid{padding-top:14px}
+</style>
+</head>
+<body>
+<a href="#play" class="skip">본문으로 건너뛰기</a>
+<div class="site">
+<div class="utility"><a href="#top">숨바꼬기</a><a href="https://tasteful-wolf-8a1.notion.site/41c14d35640a8119b2f8dbdc9de17be9">기획노트</a></div>
+<nav class="nav" aria-label="페이지 메뉴">
+  <a class="brand" href="#top">숨바꼬기</a>
+  <details class="mobile-menu"><summary>메뉴</summary><div><a href="#play">플레이 화면과 조작</a><a href="#gallery">콘셉트 갤러리</a><a href="#core">게임을 이루는 세 가지</a><a href="#flow">한 판의 흐름</a><a href="#faq">자주 묻는 질문</a></div></details>
+  <div class="nav-links"><a href="#play">플레이 화면과 조작</a><a href="#gallery">콘셉트 갤러리</a><a href="#core">게임을 이루는 세 가지</a><a href="#flow">한 판의 흐름</a><a href="#faq">자주 묻는 질문</a></div>
+  <a class="nav-cta" href="https://im-dinosaur.github.io/WebGL_2026/teumsae-swim/">웹에서 플레이하기</a>
+</nav>
+<header class="hero" id="top">
+  <img src="images/cover.webp" width="1983" height="793" alt="" fetchpriority="high">
+  <div class="hero-copy">
+    <p class="kicker">2D 잠입 퍼즐　·　PC / 모바일 웹</p>
+    <h1>숨바꼬기</h1>
+    <p class="motto">숨고, 헤엄쳐 탈출해요.</p>
+    <svg class="wave" viewBox="0 0 58 10" aria-hidden="true"><path d="M1 5c4-5 9-5 14 0s10 5 14 0 10-5 14 0 10 5 14 0"/></svg>
+    <p class="synopsis">작은 물고기가 포식자를 피해 바닷속 미로의 출구를 찾는 2D 잠입 퍼즐이에요.</p>
+    <a class="pill hero-cta" href="https://im-dinosaur.github.io/WebGL_2026/teumsae-swim/">지금 웹에서 플레이하기</a>
+  </div>
+</header>
+
+<main>
+<div class="intro-grid">
+<section class="band play" id="play">
+  <header class="section-heading"><h2>플레이 화면과 조작</h2><i class="gesture" aria-hidden="true"></i></header>
+  <div class="play-grid">
+    <div class="play-copy">
+      <h3>어떻게 움직이나요?</h3>
+      <p>포식자가 다가오면 풀숲에 숨거나 미끼로 주의를 돌려요. 안전해진 틈에 헤엄쳐 출구에 도착하면 탈출이에요. 길에서 만나는 진주는 선택 목표예요.</p>
+      <dl class="controls">
+        <div><dt>휴대전화</dt><dd>왼쪽 스틱으로 이동, 미끼 버튼으로 유인, 꾹 버튼으로 좁은 틈과 그물 통과</dd></div>
+        <div><dt>PC</dt><dd>WASD 또는 방향키로 이동, E로 미끼, Space를 길게 눌러 좁은 틈 통과 또는 그물 풀기</dd></div>
+      </dl>
+      <p class="contact"><b>문의</b> <a href="https://tasteful-wolf-8a1.notion.site/41c14d35640a8119b2f8dbdc9de17be9">기획노트의 문의 안내</a></p>
+    </div>
+    <figure><img src="images/play.jpg" width="971" height="884" loading="lazy" alt="바닷속 미로에서 작은 주황색 물고기를 움직이는 모바일 게임 화면"><figcaption>실제 플레이 · 이동 스틱, 미끼, 꾹 버튼</figcaption></figure>
+  </div>
+</section>
+<section class="band gallery dark" id="gallery">
+  <header class="section-heading"><h2>숨바꼬기의 바다 <span>· 콘셉트 갤러리</span></h2><i class="gesture" aria-hidden="true"></i></header>
+  <div class="gallery-grid">
+    <figure><img src="images/cover.webp" width="1983" height="793" loading="lazy" alt="바닷속 바위 사이 해초에 숨은 주황 물고기와 멀리 있는 포식자"><figcaption>배경 콘셉트 · 기존 게임 그림을 참고해 AI로 제작</figcaption></figure>
+    <figure><img src="images/character.webp" width="900" height="900" loading="lazy" alt="해초 옆 작은 주황 물고기 일러스트"><figcaption>캐릭터 콘셉트 · 풀숲에 숨는 작은 물고기 · AI 생성</figcaption></figure>
+  </div>
+</section>
+</div>
+<section class="band core" id="core">
+  <header class="section-heading"><p class="kicker">CORE PLAY · 들키지 않고, 출구까지</p><h2>게임을 이루는 세 가지</h2><i class="gesture" aria-hidden="true"></i></header>
+  <figure class="core-image"><img src="images/core-play.png" width="2172" height="724" loading="lazy" alt="물고기가 해초에 숨고, 미끼로 포식자를 유인하고, 출구로 헤엄치는 세 장면"><figcaption>숨기 · 미끼 던지기 · 탈출하기를 보여주는 AI 일러스트. 실제 플레이 화면은 위에 있어요.</figcaption></figure>
+  <div class="feature-carousel"><div class="features" id="feature-list">
+    <article><svg viewBox="0 0 44 44" aria-hidden="true"><path d="M10 34h25M22 34c1-12-1-20-11-25 1 10 5 18 11 25Zm0 0c5-11 9-16 15-18-1 9-6 15-15 18Z"/></svg><h3>조용한 숨기</h3><p><b>풀숲에 몸을 감추고</b> 포식자가 지나갈 때를 기다려요.</p></article>
+    <article><svg viewBox="0 0 44 44" aria-hidden="true"><path d="M11 30c4-7 13-9 21-3-4 7-13 9-21 3Z"/><circle cx="14" cy="17" r="3"/><circle cx="24" cy="11" r="2"/><circle cx="33" cy="16" r="1"/></svg><h3>미끼 전략</h3><p><b>포식자의 시선을 돌려</b> 안전하게 움직일 틈을 만들어요.</p></article>
+    <article><svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="14"/><path d="m26 14-8 6-1 9 9-6 1-9Z"/></svg><h3>바닷속 길 찾기</h3><p>길과 배치가 달라지는 미로에서 출구를 찾아요. <b>진주는 선택 목표예요.</b></p></article>
+  </div>
+  <div class="feature-controls" hidden><button type="button" data-step="-1" aria-label="이전 특징" aria-controls="feature-list">‹</button><output aria-live="polite">1 / 3</output><button type="button" data-step="1" aria-label="다음 특징" aria-controls="feature-list">›</button></div>
+  </div>
+</section>
+<section class="band flow tide" id="flow">
+  <header class="section-heading"><h2>한 판의 흐름</h2><i class="gesture" aria-hidden="true"></i></header>
+  <ol class="flow-grid">
+    <li><h3>01 · 숨다</h3><p>포식자가 가까울 땐 풀숲에 몸을 숨겨 지나갈 때를 기다려요.</p></li>
+    <li><h3>02 · 던지다</h3><p>미끼로 포식자의 주의를 돌리고 열린 물길로 헤엄쳐요.</p></li>
+    <li><h3>03 · 탈출하다</h3><p>출구에 도착해요. 진주를 주웠다면 함께 가져가요.</p></li>
+  </ol>
+</section>
+
+<section class="band roadmap" id="roadmap">
+  <header class="section-heading"><h2>로드맵</h2><i class="gesture" aria-hidden="true"></i></header>
+  <table>
+  <thead><tr><th scope="col">단계</th><th scope="col">결과물</th><th scope="col">확인 기준</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">지금</th><td>웹 빌드와 게임 소개 페이지</td><td>브라우저에서 게임을 열 수 있는지 확인</td></tr>
+    <tr><th scope="row">다음</th><td>PC·모바일 조작과 링크 재점검 (제안)</td><td>두 기기에서 이동, 미끼, 출구까지 확인</td></tr>
+    <tr><th scope="row">출시</th><td>별도 앱 출시일·가격 미정</td><td>결정된 경우에만 공개 페이지에 반영</td></tr>
+    <tr><th scope="row">이후</th><td>추가 콘텐츠 미정</td><td>실제 플레이 피드백을 모은 뒤 결정</td></tr>
+  </tbody>
+  </table>
+  <blockquote><p>풀숲에 잠깐 멈춰서 다음 길을 고르는 순간을 만들고 싶었어요.</p><footer>개발자 한마디</footer></blockquote>
+</section>
+<section class="band faq tide" id="faq">
+  <header class="section-heading"><h2>자주 묻는 질문</h2><i class="gesture" aria-hidden="true"></i></header>
+  <div class="questions">
+    <details><summary>어떤 게임인가요?</summary><p>작은 물고기가 포식자를 피해 바닷속 미로의 출구를 찾는 2D 잠입 퍼즐이에요.</p></details>
+    <details><summary>어떤 기기에서 할 수 있나요?</summary><p>PC와 휴대전화의 웹 브라우저에서 플레이할 수 있어요. 별도 앱 출시 일정은 미정이에요.</p></details>
+    <details><summary>어떻게 조작하나요?</summary><p>휴대전화에서는 왼쪽 스틱, 미끼 버튼, 꾹 버튼을 써요. PC에서는 WASD나 방향키로 움직이고, E로 미끼를 써요. 좁은 틈을 지나거나 그물을 풀 땐 꾹 버튼 또는 Space를 누르고 있어요.</p></details>
+    <details><summary>포식자가 가까이 오면 어떻게 하나요?</summary><p>풀숲에 숨어 지나가기를 기다리거나 미끼를 던져 주의를 돌릴 수 있어요.</p></details>
+    <details><summary>진주를 모두 찾아야 하나요?</summary><p>아니요. 진주는 선택 목표예요. 진주 없이 출구에 도착해도 탈출할 수 있어요.</p></details>
+  </div>
+</section>
+<section class="band notes" aria-label="기획노트">
+  <a href="https://tasteful-wolf-8a1.notion.site/41c14d35640a8119b2f8dbdc9de17be9">AI 사용 기록 · 11강 브랜드 기획노트 · 12강 기획노트</a>
+</section>
+</main>
+<footer class="band final dark">
+  
+  
+  <a class="pill hero-cta" href="https://im-dinosaur.github.io/WebGL_2026/teumsae-swim/">웹에서 플레이하기</a>
+  <div class="legal-links"><a href="privacy.html">개인정보 처리방침</a><a href="terms.html">이용약관</a></div>
+</footer>
+</div>
+<script>(() => {
+  const menu = document.querySelector('.mobile-menu');
+  menu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => { menu.open = false; }));
+  const controls = document.querySelector('.feature-controls');
+  const list = document.querySelector('.features');
+  const cards = [...list.children];
+  const position = controls.querySelector('output');
+  const compact = matchMedia('(max-width: 650px)');
+  const current = () => cards.reduce((winner, card, i) => Math.abs(card.offsetLeft-list.scrollLeft)<Math.abs(cards[winner].offsetLeft-list.scrollLeft)?i:winner,0);
+  const refresh = () => { position.value = `${current()+1} / ${cards.length}`; };
+  const layout = () => { controls.hidden = !compact.matches; refresh(); };
+  controls.querySelectorAll('button').forEach(button => button.addEventListener('click', () => {
+    const next = (current()+Number(button.dataset.step)+cards.length)%cards.length;
+    list.scrollTo({left:cards[next].offsetLeft,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
+  }));
+  list.addEventListener('scroll', refresh, {passive:true});
+  compact.addEventListener('change', layout);
+  layout();
+})();
+</script>
+</body>
+</html>
